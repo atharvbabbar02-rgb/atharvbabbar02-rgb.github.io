@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Atharv Babbar — Economics Portfolio</title>
+<meta name="description" content="Atharv Babbar, final-year BA (Hons) Economics at Ramanujan College, University of Delhi. Creator of the ISDSI index, research on inflation expectations, NITI Aayog intern." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fcfcfa; --surface:#ffffff; --surface2:#f2f3f0;
+    --ink:#182233; --ink2:#43506a; --muted:#6b768c;
+    --line:#e2e4e0; --line2:#d3d7d2;
+    --navy:#1c3557; --navy-soft:#e8edf4;
+    --accent:#9a3b26; --accent-soft:#f7ebe7;
+    --gold:#8a6d2f;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(24,34,51,.05),0 8px 28px -18px rgba(24,34,51,.25);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10141c; --surface:#171d29; --surface2:#1d2534;
+      --ink:#e9ecf2; --ink2:#b9c1d1; --muted:#8d97ab;
+      --line:#283144; --line2:#34405a;
+      --navy:#a9c2e4; --navy-soft:#1e2a3f;
+      --accent:#e08a6d; --accent-soft:#2e211c;
+      --gold:#d3b06a;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.7);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,sans-serif;
+    font-size:16.5px; line-height:1.65; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--navy);color:var(--bg)}
+  a{color:var(--navy)}
+  .serif{font-family:"Newsreader",Georgia,serif}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;gap:18px;min-height:58px}
+  .brand{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap;padding:8px 0}
+  .brand span{color:var(--accent)}
+  nav.links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+  nav.links::-webkit-scrollbar{display:none}
+  nav.links a{
+    color:var(--ink2);text-decoration:none;font-size:14px;font-weight:500;
+    padding:10px 11px;border-radius:8px;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;
+  }
+  nav.links a:hover{color:var(--ink);background:var(--surface2)}
+  nav.links a.active{color:var(--navy);background:var(--navy-soft)}
+  .nav-cta{
+    margin-left:6px;flex:none;display:inline-flex;align-items:center;min-height:40px;
+    padding:8px 16px;border-radius:999px;background:var(--navy);color:var(--bg);
+    text-decoration:none;font-size:14px;font-weight:600;border:1px solid var(--navy);
+  }
+  @media (prefers-color-scheme: dark){ .nav-cta{color:#10141c} }
+  .nav-cta:hover{opacity:.88}
+  @media (max-width:760px){ nav.links{display:none} .nav-cta{margin-left:auto} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 30px}
+  .hero-grid{display:grid;grid-template-columns:1.55fr .95fr;gap:44px;align-items:start}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;gap:30px} .hero{padding-top:42px} }
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+  h1{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(44px,7vw,68px);line-height:1.04;letter-spacing:-.015em;margin:0 0 18px}
+  h1 em{font-style:italic;color:var(--navy)}
+  .lede{font-size:19px;line-height:1.6;color:var(--ink2);margin:0 0 14px;max-width:36em}
+  .lede strong{color:var(--ink);font-weight:600}
+  .hero-note{color:var(--muted);font-size:15.5px;margin:0 0 28px;max-width:36em}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:11px 20px;
+    border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;
+    border:1px solid var(--line2);background:var(--surface);color:var(--ink);
+    font-family:inherit;transition:border-color .15s,background .15s,transform .15s;
+  }
+  .btn:hover{border-color:var(--muted)}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+  @media (prefers-color-scheme: dark){ .btn.primary{color:#10141c} }
+  .btn.primary:hover{opacity:.9}
+  .btn svg{width:16px;height:16px;flex:none}
+
+  .fact-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px 22px 8px;
+  }
+  .fact-card h2{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:500}
+  .fact{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+  .fact:first-of-type{border-top:none}
+  .fact dt{color:var(--ink2);font-size:14.5px}
+  .fact dd{margin:0;font-weight:600;font-size:15px;text-align:right}
+  .fact dd small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+  dl{margin:0}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0 8px;scroll-margin-top:72px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:28px}
+  .sec-num{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);font-weight:500}
+  .sec-head h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(28px,4vw,36px);margin:0;letter-spacing:-.01em}
+  .sec-head p{margin:0 0 0 auto;color:var(--muted);font-size:14.5px;text-align:right;max-width:300px}
+  @media (max-width:640px){ .sec-head{flex-wrap:wrap} .sec-head p{margin-left:0;text-align:left;max-width:none} }
+
+  .about-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:44px}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;gap:26px} }
+  .about-grid p{margin:0 0 16px;color:var(--ink2);font-size:17px}
+  .about-grid p strong{color:var(--ink)}
+  .interests{background:var(--surface2);border-radius:var(--radius);padding:22px}
+  .interests h3{margin:0 0 12px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--muted)}
+  .interests ul{list-style:none;margin:0;padding:0}
+  .interests li{padding:9px 0;border-top:1px solid var(--line);font-weight:500;font-size:15.5px;display:flex;gap:10px}
+  .interests li:first-child{border-top:none}
+  .interests li::before{content:"—";color:var(--accent)}
+
+  /* ---------- research ---------- */
+  .paper{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .paper-top{padding:30px 32px 6px}
+  @media (max-width:640px){ .paper-top{padding:24px 20px 4px} }
+  .paper-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+  .tag{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+    padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:500;
+  }
+  .tag.plain{background:var(--surface2);color:var(--ink2)}
+  .paper h3{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(25px,3.6vw,34px);line-height:1.22;margin:0 0 14px;letter-spacing:-.01em}
+  .paper .question{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:18.5px;color:var(--navy);margin:0 0 16px;line-height:1.5}
+  .paper p.body{color:var(--ink2);margin:0 0 16px;max-width:62em}
+  .method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);margin-top:22px}
+  @media (max-width:760px){ .method-grid{grid-template-columns:1fr} }
+  .method{background:var(--surface);padding:20px 22px}
+  .method h4{margin:0 0 7px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  .method p{margin:0;font-size:15px;color:var(--ink2);line-height:1.55}
+  .method p strong{color:var(--ink)}
+  .paper-foot{
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+    padding:20px 32px 26px;border-top:1px solid var(--line);background:var(--surface2);
+  }
+  @media (max-width:640px){ .paper-foot{padding:18px 20px 22px} }
+  .doi{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--muted)}
+  .paper-foot .spacer{flex:1}
+
+  /* ---------- ISDSI ---------- */
+  .isdsi-intro{display:grid;grid-template-columns:1.4fr .8fr;gap:40px;margin-bottom:26px}
+  @media (max-width:860px){ .isdsi-intro{grid-template-columns:1fr;gap:18px} }
+  .isdsi-intro p{margin:0 0 14px;color:var(--ink2);font-size:17px}
+  .isdsi-intro p strong{color:var(--ink)}
+  .status-card{background:var(--navy-soft);border-radius:var(--radius);padding:22px}
+  .status-card h3{margin:0 0 14px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);font-weight:500}
+  .status{list-style:none;margin:0;padding:0}
+  .status li{display:flex;gap:11px;padding:8px 0;font-size:15px;color:var(--ink2);align-items:flex-start}
+  .status .dot{flex:none;width:20px;height:20px;border-radius:50%;margin-top:2px;display:grid;place-items:center;font-size:11px;font-weight:700}
+  .status .done .dot{background:var(--navy);color:var(--bg)}
+  @media (prefers-color-scheme: dark){ .status .done .dot{color:#10141c} }
+  .status .doing .dot{border:2px solid var(--navy);color:var(--navy);background:transparent}
+  .status li strong{color:var(--ink);font-weight:600}
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:860px){ .pillars{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:420px){ .pillars{grid-template-columns:1fr 1fr;gap:9px} }
+  .pillar{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;
+    transition:border-color .15s,transform .15s;
+  }
+  .pillar:hover{border-color:var(--navy);transform:translateY(-2px)}
+  .pillar .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);display:block;margin-bottom:26px}
+  .pillar h4{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:19px;line-height:1.3}
+  .pillar .w{font-size:12.5px;color:var(--muted);margin-top:6px;display:block}
+  .isdsi-note{color:var(--muted);font-size:14.5px;margin:18px 0 0}
+
+  /* ---------- experience ---------- */
+  .timeline{border-top:1px solid var(--line)}
+  .role{display:grid;grid-template-columns:210px 1fr;gap:28px;padding:28px 0;border-bottom:1px solid var(--line)}
+  @media (max-width:700px){ .role{grid-template-columns:1fr;gap:8px} }
+  .role .when{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);padding-top:5px;line-height:1.6}
+  .role h3{margin:0 0 3px;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:24px}
+  .role .org{color:var(--accent);font-weight:600;font-size:15px;margin:0 0 12px}
+  .role p{margin:0 0 10px;color:var(--ink2);max-width:60em}
+  .role ul{margin:0;padding-left:18px;color:var(--ink2)}
+  .role li{margin:5px 0}
+  .role li::marker{color:var(--accent)}
+
+  /* ---------- education ---------- */
+  .edu-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:20px;align-items:start}
+  @media (max-width:860px){ .edu-grid{grid-template-columns:1fr} }
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 4px;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:23px;line-height:1.3}
+  .card .sub{color:var(--ink2);margin:0 0 16px;font-size:15px}
+  .card .sub strong{color:var(--ink)}
+  table.grades{width:100%;border-collapse:collapse;font-size:15px}
+  table.grades caption{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-bottom:10px}
+  table.grades td{padding:9px 0;border-top:1px solid var(--line);color:var(--ink2)}
+  table.grades td:last-child{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+  .admit{border-color:var(--navy);background:var(--navy-soft);box-shadow:none}
+  .admit .tag{background:var(--surface)}
+  .score-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+  .score{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .score .big{font-family:"Newsreader",Georgia,serif;font-size:36px;font-weight:500;line-height:1}
+  .score .lbl{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:8px 0 6px}
+  .score .det{font-size:13.5px;color:var(--ink2);line-height:1.55}
+
+  /* ---------- skills ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:860px){ .skills-grid{grid-template-columns:1fr} }
+  .skill-group h3{margin:0 0 14px;font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:21px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    padding:8px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--surface);
+    font-size:14.5px;font-weight:500;color:var(--ink2);
+  }
+  .chip.strong{border-color:var(--navy);color:var(--navy);background:var(--navy-soft);font-weight:600}
+
+  /* ---------- contact ---------- */
+  .contact-card{
+    background:var(--navy);color:#eef2f8;border-radius:18px;padding:42px 40px;margin-bottom:56px;
+    display:grid;grid-template-columns:1.3fr .9fr;gap:36px;align-items:center;
+  }
+  @media (prefers-color-scheme: dark){ .contact-card{background:#1e2a3f;color:#e9ecf2;border:1px solid var(--line2)} }
+  @media (max-width:760px){ .contact-card{grid-template-columns:1fr;padding:32px 24px} }
+  .contact-card h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(28px,4vw,38px);margin:0 0 12px;line-height:1.2}
+  .contact-card p{margin:0;color:#c3cede;font-size:16px;max-width:34em}
+  .contact-actions{display:flex;flex-direction:column;gap:10px}
+  .contact-actions .btn{justify-content:center}
+  .btn.light{background:#fff;border-color:#fff;color:#1c3557}
+  .btn.ghost{background:transparent;border-color:rgba(255,255,255,.4);color:#eef2f8}
+  .btn.ghost:hover{border-color:#fff}
+  .email-line{font-family:"IBM Plex Mono",monospace;font-size:13.5px;text-align:center;color:#c3cede;word-break:break-all}
+  .copied{color:#9fd8b4!important}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px}
+  .foot-inner{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+  footer a{color:var(--ink2);text-decoration:none;padding:6px 0;display:inline-block}
+  footer a:hover{color:var(--ink)}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none} }
+
+  @media print{
+    header.nav,.btn-row,.contact-actions,footer .foot-links{display:none!important}
+    body{background:#fff;color:#000;font-size:12pt}
+    section{padding:22px 0 0}
+    .card,.paper,.fact-card{box-shadow:none}
+    .contact-card{background:#fff;color:#000;border:1px solid #999}
+    .contact-card p,.email-line{color:#333}
+    a{color:#000;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">Atharv Babbar<span>.</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#isdsi">ISDSI</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Economics · Research · Policy</p>
+        <h1>Measuring how economies <em>actually</em> behave.</h1>
+        <p class="lede">I’m <strong>Atharv Babbar</strong>, a final-year BA (Hons) Economics student at <strong>Ramanujan College, University of Delhi</strong>. I work where data meets policy — state-level development, inflation expectations, and industrial strategy.</p>
+        <p class="hero-note">Currently building ISDSI, an eight-pillar development index for Indian states; research intern at NITI Aayog; SSRN working paper on inflation expectations. Admitted to MSc Applied Economics at the University of Padua for 2027/28.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="#isdsi">Explore ISDSI
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <button class="btn" id="downloadCv" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+            Download CV summary
+          </button>
+          <a class="btn" href="mailto:atharvbabbar02@gmail.com">Email me</a>
+        </div>
+      </div>
+      <aside class="fact-card" aria-label="At a glance">
+        <h2>At a glance</h2>
+        <dl>
+          <div class="fact"><dt>Degree</dt><dd>BA (Hons) Economics<small>Ramanujan College, DU · expected Jul 2027</small></dd></div>
+          <div class="fact"><dt>CGPA</dt><dd>8.05 / 10</dd></div>
+          <div class="fact"><dt>GRE Quant</dt><dd>170 / 170</dd></div>
+          <div class="fact"><dt>IELTS</dt><dd>8.5 overall</dd></div>
+          <div class="fact"><dt>Project</dt><dd>ISDSI index<small>Eight pillars · in progress</small></dd></div>
+          <div class="fact"><dt>Research</dt><dd>SSRN working paper<small>October 2026</small></dd></div>
+          <div class="fact"><dt>Admitted</dt><dd>MSc Applied Economics<small>University of Padua, 2027/28</small></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal">
+    <div class="sec-head"><span class="sec-num">01</span><h2>About</h2><p>Quantitative economics, taught by doing it.</p></div>
+    <div class="about-grid">
+      <div>
+        <p>I came to economics for the questions and stayed for the evidence. I like taking a claim everyone repeats — <strong>“this state is developing well,” “inflation expectations are anchored”</strong> — and checking whether the data backs it up.</p>
+        <p>That drives ISDSI, my development index for Indian states and UTs, and my SSRN paper on RBI inflation targeting through the 2022–24 supply shock. I’ve also interned with <strong>NITI Aayog’s Services &amp; Economics Intelligence Unit</strong>, researching China’s industrial policy and solar PV manufacturing. Next: a master’s in economics abroad, with a Padua offer in hand — long term, I want rigorous measurement to shape real policy.</p>
+      </div>
+      <div class="interests">
+        <h3>Research interests</h3>
+        <ul>
+          <li>Monetary policy &amp; inflation expectations</li>
+          <li>Development economics &amp; measurement</li>
+          <li>Industrial policy &amp; manufacturing competitiveness</li>
+          <li>Applied econometrics &amp; time series</li>
+          <li>Public policy design</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISDSI -->
+  <section id="isdsi" class="reveal">
+    <div class="sec-head"><span class="sec-num">02</span><h2>ISDSI</h2><p>Indian States Development &amp; Sustainability Index.</p></div>
+    <div class="isdsi-intro">
+      <div>
+        <p>How developed is a state, really — beyond GDP per capita? <strong>ISDSI is my independent attempt to answer that properly</strong>: a composite index comparing Indian states and union territories across eight equally weighted pillars, from employment and health to financial inclusion and governance.</p>
+        <p>The design principle is transparency. Every indicator is chosen to be publicly sourced and reproducible, so the final product — a research report, an open dataset, and a Power BI dashboard — can be checked, challenged, and rebuilt by anyone.</p>
+      </div>
+      <div class="status-card">
+        <h3>Project status</h3>
+        <ul class="status">
+          <li class="done"><span class="dot">✓</span><span><strong>Framework &amp; indicators</strong> — eight pillars defined, indicators selected</span></li>
+          <li class="done"><span class="dot">✓</span><span><strong>Data collection</strong> — complete across states &amp; UTs</span></li>
+          <li class="doing"><span class="dot">◐</span><span><strong>Analysis</strong> — in progress in R &amp; Python</span></li>
+          <li class="doing"><span class="dot">◐</span><span><strong>Dashboard &amp; report</strong> — Power BI build in progress</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pillars" aria-label="The eight ISDSI pillars">
+      <div class="pillar"><span class="n">P1</span><h4>Economy</h4><span class="w">12.5% weight</span></div>
+      <div class="pillar"><span class="n">P2</span><h4>Employment</h4><span class="w">12.5% weight</span></div>
+      <div class="pillar"><span class="n">P3</span><h4>Education</h4><span class="w">12.5% weight</span></div>
+      <div class="pillar"><span class="n">P4</span><h4>Health</h4><span class="w">12.5% weight</span></div>
+      <div class="pillar"><span class="n">P5</span><h4>Infrastructure</h4><span class="w">12.5% weight</span></div>
+      <div class="pillar"><span class="n">P6</span><h4>Environment &amp; Sustainability</h4><span class="w">12.5% weight</span></div>
+      <div class="pillar"><span class="n">P7</span><h4>Financial Inclusion</h4><span class="w">12.5% weight</span></div>
+      <div class="pillar"><span class="n">P8</span><h4>Governance &amp; Safety</h4><span class="w">12.5% weight</span></div>
+    </div>
+    <p class="isdsi-note">Rankings and results will be published with the report and open dataset once the analysis is complete.</p>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research" class="reveal">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Research</h2><p>Independent work, published as a working paper.</p></div>
+    <article class="paper">
+      <div class="paper-top">
+        <div class="paper-meta">
+          <span class="tag">SSRN Working Paper</span>
+          <span class="tag plain">October 2026</span>
+          <span class="tag plain">Monetary Economics</span>
+        </div>
+        <h3>FIT Under Fire: Did RBI’s Inflation Targeting Sustain Expectation Anchoring During the 2022–2024 Supply Shock?</h3>
+        <p class="question">Households expected inflation near 9–10% while the RBI targeted 4%. Was the framework still anchoring expectations — or had credibility quietly slipped?</p>
+        <p class="body">Using the RBI’s household inflation expectations survey, this paper tests how sensitive household expectations were to actual CPI inflation across three regimes — pre-shock, the 2022–23 supply shock, and the post-shock period — to see whether the anchoring relationship survived the shock or broke down under it.</p>
+      </div>
+      <div class="method-grid">
+        <div class="method">
+          <h4>Data</h4>
+          <p><strong>RBI household inflation expectations survey</strong>, set against realised CPI inflation through the 2022–24 shock.</p>
+        </div>
+        <div class="method">
+          <h4>Method</h4>
+          <p><strong>ADF stationarity tests</strong> and <strong>first-differenced OLS</strong>, estimated separately for pre-shock, shock, and post-shock periods.</p>
+        </div>
+        <div class="method">
+          <h4>Controls</h4>
+          <p><strong>Brent crude prices</strong> and an <strong>HP-filtered IIP output gap</strong>, so the expectations response isn’t just picking up energy or demand.</p>
+        </div>
+      </div>
+      <div class="paper-foot">
+        <span class="doi">DOI&nbsp; 10.2139/ssrn.7603778</span>
+        <span class="spacer"></span>
+        <a class="btn primary" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">Read on SSRN
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+    </article>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="reveal">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Experience</h2><p>Policy research and running things.</p></div>
+    <div class="timeline">
+      <div class="role">
+        <div class="when">Oct – Nov 2026<br>Six weeks · Delhi</div>
+        <div>
+          <h3>Research Intern</h3>
+          <p class="org">NITI Aayog — Services &amp; Economics Intelligence Unit (EIU)</p>
+          <p>Researched how China built its manufacturing edge, and what that means for India’s own industrial strategy.</p>
+          <ul>
+            <li>China’s economic development strategy and industrial policy</li>
+            <li>Manufacturing competitiveness and technological advancement</li>
+            <li>Solar photovoltaic (PV) manufacturing value chains</li>
+            <li>India’s crude oil import patterns</li>
+          </ul>
+        </div>
+      </div>
+      <div class="role">
+        <div class="when">Jun 2025 – Jun 2026<br>Ramanujan College</div>
+        <div>
+          <h3>Administration Head</h3>
+          <p class="org">Essenzia — The Economics Society</p>
+          <p>Led a team of 5–6 running the society’s administration: coordinating events, managing logistics and timelines, and keeping a student-run organisation actually organised.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="reveal">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Education</h2><p>Delhi now, Europe next.</p></div>
+    <div class="edu-grid">
+      <div class="card">
+        <h3>BA (Hons) Economics</h3>
+        <p class="sub"><strong>Ramanujan College, University of Delhi</strong> · Final year, expected July 2027 · CGPA <strong>8.05/10</strong></p>
+        <table class="grades">
+          <caption>Semester 4 · SGPA 8.1</caption>
+          <tr><td>Econometrics</td><td>9</td></tr>
+          <tr><td>Macroeconomics</td><td>9</td></tr>
+          <tr><td>Microeconomics</td><td>8</td></tr>
+          <tr><td>Statistics (GE)</td><td>8</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="card admit">
+          <div class="paper-meta" style="margin-bottom:12px"><span class="tag">Admitted · 2027/28</span></div>
+          <h3>MSc Applied Economics</h3>
+          <p class="sub" style="margin-bottom:0"><strong>University of Padua, Italy</strong> — offer in hand, final choice pending remaining application results.</p>
+        </div>
+        <div class="score-row">
+          <div class="score">
+            <div class="big">170</div>
+            <div class="lbl">GRE Quantitative</div>
+            <div class="det">Verbal 149 · Total 319/340</div>
+          </div>
+          <div class="score">
+            <div class="big">8.5</div>
+            <div class="lbl">IELTS Academic</div>
+            <div class="det">Listening 9.0 · Reading 9.0<br>Writing 7.5 · Speaking 7.5<br>November 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="reveal">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Skills</h2><p>Tools I reach for, methods I trust.</p></div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Quantitative</h3>
+        <div class="chips">
+          <span class="chip strong">OLS regression</span>
+          <span class="chip strong">Time-series analysis</span>
+          <span class="chip">Stationarity testing (ADF)</span>
+          <span class="chip">Index construction</span>
+          <span class="chip">Data cleaning</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools</h3>
+        <div class="chips">
+          <span class="chip strong">Stata</span>
+          <span class="chip strong">Excel</span>
+          <span class="chip">R</span>
+          <span class="chip">Python</span>
+          <span class="chip">Power BI</span>
+          <span class="chip">PowerPoint</span>
+          <span class="chip">Canva</span>
+          <span class="chip">Word</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Communication</h3>
+        <div class="chips">
+          <span class="chip strong">Policy brief writing</span>
+          <span class="chip">Research writing</span>
+          <span class="chip">Data visualisation</span>
+          <span class="chip">Team leadership</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="contact-card">
+      <div>
+        <h2>Let’s talk research, policy, or what comes next.</h2>
+        <p>Open to conversations about MSc programmes, research collaborations, internships, and anything involving Indian states, inflation, or industrial policy. Email is the fastest way to reach me.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn light" href="mailto:atharvbabbar02@gmail.com">Send an email</a>
+        <button class="btn ghost" id="copyEmail" type="button">Copy email address</button>
+        <button class="btn ghost" id="downloadCv2" type="button">Download CV summary</button>
+        <div class="email-line" id="emailLine">atharvbabbar02@gmail.com</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© 2026 Atharv Babbar · Delhi, India</span>
+    <span class="foot-links">
+      <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">SSRN paper</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:atharvbabbar02@gmail.com">atharvbabbar02@gmail.com</a>
+      &nbsp;·&nbsp;
+      <a href="#top">Back to top</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Scrollspy
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.links a'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting && map[e.target.id]) {
+          links.forEach(function(a){ a.classList.remove('active'); });
+          map[e.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    ['about','isdsi','research','experience','education','skills'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) spy.observe(el);
+    });
+
+    var reveal = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function(el){ reveal.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // Copy email
+  var copyBtn = document.getElementById('copyEmail');
+  var emailLine = document.getElementById('emailLine');
+  copyBtn.addEventListener('click', function(){
+    var email = 'atharvbabbar02@gmail.com';
+    function done(){
+      copyBtn.textContent = 'Copied';
+      emailLine.classList.add('copied');
+      setTimeout(function(){
+        copyBtn.textContent = 'Copy email address';
+        emailLine.classList.remove('copied');
+      }, 2200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+  });
+
+  // Downloadable CV summary (generated in-browser, nothing stored)
+  var cvText = [
+    'ATHARV BABBAR',
+    'Final-year BA (Hons) Economics, Ramanujan College, University of Delhi',
+    'Email: atharvbabbar02@gmail.com  |  Delhi, India',
+    '',
+    '------------------------------------------------------------',
+    'EDUCATION',
+    '------------------------------------------------------------',
+    'BA (Hons) Economics — Ramanujan College, University of Delhi',
+    'Final year, expected July 2027. CGPA 8.05/10.',
+    'Semester 4 SGPA 8.1 (Econometrics 9, Macroeconomics 9,',
+    'Microeconomics 8, Statistics GE 8).',
+    '',
+    'Admitted: MSc Applied Economics, University of Padua (2027/28)',
+    '— offer in hand, final choice pending other results.',
+    '',
+    'GRE: Quantitative 170, Verbal 149 (Total 319/340)',
+    'IELTS Academic: 8.5 overall (L 9.0, R 9.0, W 7.5, S 7.5), Nov 2026',
+    '',
+    '------------------------------------------------------------',
+    'RESEARCH',
+    '------------------------------------------------------------',
+    'ISDSI — Indian States Development and Sustainability Index',
+    '(independent project, in progress). Composite index of Indian',
+    'states/UTs across eight equally weighted pillars: Economy,',
+    'Employment, Education, Health, Infrastructure, Environment &',
+    'Sustainability, Financial Inclusion, Governance & Safety.',
+    'Indicator selection and data collection complete; analysis in',
+    'R/Python and Power BI dashboard in progress.',
+    '',
+    '"FIT Under Fire: Did RBI\'s Inflation Targeting Sustain',
+    'Expectation Anchoring During the 2022-2024 Supply Shock?"',
+    'SSRN Working Paper, October 2026. DOI: 10.2139/ssrn.7603778',
+    'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778',
+    '',
+    'Uses RBI household inflation expectations survey data; ADF tests',
+    'and first-differenced OLS across pre-shock, shock, and post-shock',
+    'periods, controlling for Brent crude and an HP-filtered IIP',
+    'output gap.',
+    '',
+    '------------------------------------------------------------',
+    'EXPERIENCE',
+    '------------------------------------------------------------',
+    'Research Intern — NITI Aayog, Services & Economics Intelligence',
+    'Unit (EIU), Oct-Nov 2026 (six weeks).',
+    'Researched China\'s economic development strategy, industrial',
+    'policy, manufacturing competitiveness and solar PV',
+    'manufacturing, plus India\'s crude oil import patterns.',
+    '',
+    'Administration Head — Essenzia, The Economics Society,',
+    'Ramanujan College, Jun 2025-Jun 2026. Led a team of 5-6.',
+    '',
+    '------------------------------------------------------------',
+    'SKILLS',
+    '------------------------------------------------------------',
+    'Tools: Stata, Excel, R, Python, Power BI, PowerPoint, Canva, Word',
+    'Methods: OLS regression, time-series analysis, stationarity',
+    'testing, index construction, data cleaning',
+    'Writing: policy briefs, research writing, data visualisation',
+    '',
+    'Research interests: monetary policy and inflation expectations,',
+    'development economics and measurement, industrial policy,',
+    'applied econometrics, public policy design.'
+  ].join('\n');
+
+  function downloadCv(){
+    var blob = new Blob([cvText], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'Atharv-Babbar-CV-Summary.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  }
+  document.getElementById('downloadCv').addEventListener('click', downloadCv);
+  document.getElementById('downloadCv2').addEventListener('click', downloadCv);
+})();
+</script>
+</body>
+</html>
