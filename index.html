@@ -490,23 +490,21 @@
   button.pillar{font:inherit;text-align:left;cursor:pointer;color:inherit;width:100%}
   .pillar[aria-pressed="true"]{border-color:var(--navy);background:var(--navy-soft)}
   .weight-chart{margin:22px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
-  .weight-chart h3,.gap-chart h3{margin:0 0 4px;font-size:15px;font-weight:600}
-  .weight-chart p,.gap-chart p{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+  .weight-chart h3,.findings h3{margin:0 0 4px;font-size:15px;font-weight:600}
+  .weight-chart p,.findings>p{margin:0 0 14px;color:var(--muted);font-size:13.5px}
   .segments{display:flex;gap:3px}
   .segment{flex:1;height:34px;border-radius:6px;background:var(--navy-soft);border:1px solid var(--line2);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--navy);cursor:pointer;transition:background .2s,color .2s;min-width:0;padding:0}
   .segment:hover,.segment[aria-pressed="true"]{background:var(--navy);color:var(--bg)}
   @media (prefers-color-scheme: dark){ .segment:hover,.segment[aria-pressed="true"]{color:#10141c} }
   .pillar-detail{margin-top:14px;font-size:15px;color:var(--ink2);min-height:3.2em}
   .pillar-detail strong{color:var(--ink)}
-  .gap-chart{margin:22px 32px 4px;border-top:1px solid var(--line);padding-top:20px}
-  @media (max-width:640px){ .gap-chart{margin:18px 20px 2px} }
-  .gap-row{display:grid;grid-template-columns:190px 1fr 76px;gap:14px;align-items:center;margin:10px 0;font-size:14px}
-  @media (max-width:640px){ .gap-row{grid-template-columns:118px 1fr 62px;gap:9px;font-size:13px} }
-  .gap-track{height:20px;background:var(--surface2);border-radius:5px;position:relative;overflow:hidden}
-  .gap-bar{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:5px;background:var(--navy);transition:width 1s var(--ease)}
-  .gap-bar.range{left:0;background:linear-gradient(90deg,var(--navy) 0 90%,var(--accent) 90% 100%);opacity:.92}
-  .gap-chart.in .gap-bar{width:var(--w)}
-  .gap-val{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+  .findings{margin:22px 32px 4px;border-top:1px solid var(--line);padding-top:20px}
+  @media (max-width:640px){ .findings{margin:18px 20px 2px} }
+  .findings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  @media (max-width:760px){ .findings-grid{grid-template-columns:1fr} }
+  .finding{background:var(--surface);padding:18px 20px;display:flex;flex-direction:column;gap:7px;font-size:14.5px;color:var(--ink2);line-height:1.55}
+  .finding strong{color:var(--ink);font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:20px;line-height:1.25}
+  .finding-when{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
   details.abstract{margin:6px 32px 0;border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:var(--bg)}
   @media (max-width:640px){ details.abstract{margin:4px 20px 0} }
   details.abstract summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
@@ -661,8 +659,8 @@
           <span class="tag plain">Monetary Economics</span>
         </div>
         <h3>FIT Under Fire: Did RBI’s Inflation Targeting Sustain Expectation Anchoring During the 2022–2024 Supply Shock?</h3>
-        <p class="question">Households expected inflation near <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">9–10%</a> while the RBI targeted 4% (source: <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">Babbar, SSRN working paper, October 2026</a>). Was the framework still anchoring expectations - or had credibility quietly slipped?</p>
-        <p class="body">Using the RBI’s household inflation expectations survey, this paper tests how sensitive household expectations were to actual CPI inflation across three regimes: pre-shock, the 2022–23 supply shock, and the post-shock period - to see whether the anchoring relationship survived the shock or broke down under it.</p>
+        <p class="question">Did the RBI’s flexible inflation targeting framework sustain expectation anchoring during and after the 2022–2024 supply shock, or did the tolerance band breach trigger measurable de-anchoring?</p>
+        <p class="body">Using bimonthly data from the RBI Inflation Expectations Survey of Households (September 2016 to November 2025), the paper estimates how sensitive household expectations were to changes in CPI across three regimes: pre-shock (2016–2021), shock (2022–2023), and post-shock (2024–2025). Full paper: <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">SSRN working paper, October 2026</a>.</p>
       </div>
       <details class="abstract">
         <summary>Read the abstract</summary>
@@ -670,24 +668,39 @@
         <p>Using first-differenced variables to address non-stationarity confirmed by Augmented Dickey-Fuller tests, the results reveal significant positive sensitivity of expectations to CPI changes during the pre-shock period, suggesting partial anchoring under FIT. During the 2022–2023 supply shock, CPI sensitivity becomes statistically insignificant across both horizons, indicating that changes in inflation did not drive expectation changes despite the tolerance band breach, consistent with forward-looking anchoring. The post-shock period shows near-zero insignificant sensitivity, confirming re-anchoring as inflation returned within the target band.</p>
         <p><em>Keywords:</em> Inflation Targeting, Inflation Expectation Anchoring, Monetary Policy Credibility, Reserve Bank of India, Supply Shock. <em>JEL:</em> E31, E52, D84.</p>
       </details>
-      <div class="gap-chart" id="gapChart">
-        <h3>The anchoring gap the paper tests</h3>
-        <p>RBI inflation target vs. household expectations reported in the paper. Source: <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">SSRN working paper, DOI 10.2139/ssrn.7603778</a>.</p>
-        <div class="gap-row"><span>RBI target</span><div class="gap-track"><div class="gap-bar" style="--w:40%"></div></div><span class="gap-val">4%</span></div>
-        <div class="gap-row"><span>Household expectations</span><div class="gap-track"><div class="gap-bar range" style="--w:100%"></div></div><span class="gap-val"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">9–10%</a></span></div>
+      <div class="findings" aria-label="Findings by regime">
+        <h3>What the paper finds, by regime</h3>
+        <p>Sensitivity of household inflation expectations to changes in CPI. Source: <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">SSRN working paper, DOI 10.2139/ssrn.7603778</a>.</p>
+        <div class="findings-grid">
+          <div class="finding">
+            <span class="finding-when">Pre-shock · 2016–2021</span>
+            <strong>Significant positive sensitivity</strong>
+            <span>Expectations moved with CPI changes, suggesting partial anchoring under flexible inflation targeting.</span>
+          </div>
+          <div class="finding">
+            <span class="finding-when">Shock · 2022–2023</span>
+            <strong>Statistically insignificant</strong>
+            <span>Sensitivity was insignificant across both horizons despite the tolerance band breach, consistent with forward-looking anchoring.</span>
+          </div>
+          <div class="finding">
+            <span class="finding-when">Post-shock · 2024–2025</span>
+            <strong>Near-zero, insignificant</strong>
+            <span>Near-zero sensitivity confirms re-anchoring as inflation returned within the target band.</span>
+          </div>
+        </div>
       </div>
       <div class="method-grid">
         <div class="method">
           <h4>Data</h4>
-          <p><strong>RBI Inflation Expectations Survey of Households</strong>, bimonthly, September 2016 – November 2025, set against realised CPI inflation.</p>
+          <p><strong>RBI Inflation Expectations Survey of Households</strong>, bimonthly, September 2016 to November 2025, set against contemporaneous CPI.</p>
         </div>
         <div class="method">
           <h4>Method</h4>
-          <p><strong>ADF stationarity tests</strong> and <strong>first-differenced OLS</strong>, estimated separately for pre-shock, shock, and post-shock periods.</p>
+          <p><strong>Sensitivity regression</strong> on <strong>first-differenced variables</strong>, addressing non-stationarity confirmed by <strong>Augmented Dickey-Fuller tests</strong>, estimated separately for each regime.</p>
         </div>
         <div class="method">
-          <h4>Controls</h4>
-          <p><strong>Brent crude prices</strong> and an <strong>HP-filtered IIP output gap</strong>, so the expectations response isn’t just picking up energy or demand.</p>
+          <h4>Question</h4>
+          <p>Whether expectations became <strong>more sensitive to contemporaneous CPI</strong> during and after the tolerance band breach: a direct test for measurable de-anchoring.</p>
         </div>
       </div>
       <div class="paper-foot">
@@ -2195,15 +2208,6 @@
   document.querySelectorAll('.pillar,.segment').forEach(function(el){
     el.addEventListener('click', function(){ selectPillar(el.getAttribute('data-pillar')); });
   });
-
-  // Animate the anchoring-gap chart when it scrolls into view
-  var gapChart = document.getElementById('gapChart');
-  if (gapChart && 'IntersectionObserver' in window) {
-    var gapObserver = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting) { gapChart.classList.add('in'); gapObserver.disconnect(); } });
-    }, { threshold: 0.35 });
-    gapObserver.observe(gapChart);
-  } else if (gapChart) { gapChart.classList.add('in'); }
 
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
