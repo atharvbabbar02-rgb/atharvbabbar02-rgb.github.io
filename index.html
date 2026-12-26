@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Atharv Babbar — Economics Portfolio</title>
-<meta name="description" content="Atharv Babbar, final-year BA (Hons) Economics at Ramanujan College, University of Delhi. Creator of the ISDSI index, research on inflation expectations, NITI Aayog intern." />
+<meta name="description" content="Atharv Babbar, final-year BA (Hons) Economics at Ramanujan College, University of Delhi. Creator of the ISDSI index (in progress), SSRN research on inflation expectations, former NITI Aayog research intern (Oct-Nov 2026)." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -472,6 +472,39 @@
     .js .reveal,.js .reveal *{opacity:1!important;transform:none!important}
   }
 
+
+  /* ---------- downloads, charts, interactive pillars ---------- */
+  .dl-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+  .dl-note{color:var(--muted);font-size:14px;margin:12px 0 0;max-width:62em}
+  .inprogress{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;vertical-align:middle;margin-left:10px}
+  button.pillar{font:inherit;text-align:left;cursor:pointer;color:inherit;width:100%}
+  .pillar[aria-pressed="true"]{border-color:var(--navy);background:var(--navy-soft)}
+  .weight-chart{margin:22px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .weight-chart h3,.gap-chart h3{margin:0 0 4px;font-size:15px;font-weight:600}
+  .weight-chart p,.gap-chart p{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+  .segments{display:flex;gap:3px}
+  .segment{flex:1;height:34px;border-radius:6px;background:var(--navy-soft);border:1px solid var(--line2);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--navy);cursor:pointer;transition:background .2s,color .2s;min-width:0;padding:0}
+  .segment:hover,.segment[aria-pressed="true"]{background:var(--navy);color:var(--bg)}
+  @media (prefers-color-scheme: dark){ .segment:hover,.segment[aria-pressed="true"]{color:#10141c} }
+  .pillar-detail{margin-top:14px;font-size:15px;color:var(--ink2);min-height:3.2em}
+  .pillar-detail strong{color:var(--ink)}
+  .gap-chart{margin:22px 32px 4px;border-top:1px solid var(--line);padding-top:20px}
+  @media (max-width:640px){ .gap-chart{margin:18px 20px 2px} }
+  .gap-row{display:grid;grid-template-columns:190px 1fr 76px;gap:14px;align-items:center;margin:10px 0;font-size:14px}
+  @media (max-width:640px){ .gap-row{grid-template-columns:118px 1fr 62px;gap:9px;font-size:13px} }
+  .gap-track{height:20px;background:var(--surface2);border-radius:5px;position:relative;overflow:hidden}
+  .gap-bar{position:absolute;top:0;bottom:0;left:0;width:0;border-radius:5px;background:var(--navy);transition:width 1s var(--ease)}
+  .gap-bar.range{left:0;background:linear-gradient(90deg,var(--navy) 0 90%,var(--accent) 90% 100%);opacity:.92}
+  .gap-chart.in .gap-bar{width:var(--w)}
+  .gap-val{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+  details.abstract{margin:6px 32px 0;border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:var(--bg)}
+  @media (max-width:640px){ details.abstract{margin:4px 20px 0} }
+  details.abstract summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+  details.abstract p{color:var(--ink2);font-size:15.5px;margin:8px 0}
+  .grade-bar{display:block;height:5px;background:var(--surface2);border-radius:3px;margin-top:6px;overflow:hidden}
+  .grade-bar i{display:block;height:100%;width:var(--w);background:var(--navy);border-radius:3px}
+  table.grades td:first-child{width:72%}
+
   @media print{
     header.nav,.btn-row,.contact-actions,footer .foot-links{display:none!important}
     body{background:#fff;color:#000;font-size:12pt}
@@ -510,15 +543,15 @@
         <p class="kicker">Economics · Research · Policy</p>
         <h1>Measuring how economies <em>actually</em> behave.</h1>
         <p class="lede">I’m <strong>Atharv Babbar</strong>, a final-year BA (Hons) Economics student at <strong>Ramanujan College, University of Delhi</strong>. I work where data meets policy — state-level development, inflation expectations, and industrial strategy.</p>
-        <p class="hero-note">Currently building ISDSI, an eight-pillar development index for Indian states; research intern at NITI Aayog; SSRN working paper on inflation expectations. Admitted to a European MSc in Applied Economics for 2027/28.</p>
+        <p class="hero-note">Building ISDSI, an eight-pillar development index for Indian states (in progress); interned at NITI Aayog, October–November 2026; SSRN working paper on inflation expectations.</p>
         <div class="btn-row">
-          <a class="btn primary" href="#isdsi">Explore ISDSI
+          <a class="btn primary" href="#isdsi">Explore ISDSI (in progress)
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <button class="btn" id="downloadCv" type="button">
+          <a class="btn" href="data:application/octet-stream;base64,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CmVuZG9iago2IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCi9TdWJ0eXBlIC9UeXBlMQovVHlwZSAvRm9udAo+PgplbmRvYmoKNyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1PYmxpcXVlCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCi9TdWJ0eXBlIC9UeXBlMQovVHlwZSAvRm9udAo+PgplbmRvYmoKOCAwIG9iago8PAovRm9udCA8PC9GMSA1IDAgUgovRjIgNiAwIFIKL0YzIDcgMCBSPj4KL1Byb2NTZXQgWy9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUldCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9DcmVhdGlvbkRhdGUgKEQ6MjAyNjEyMjYwNzE2MTVaKQo+PgplbmRvYmoKeHJlZgowIDEwCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDUgMDAwMDAgbiAKMDAwMDAwMDI4NSAwMDAwMCBuIAowMDAwMDAzNTA2IDAwMDAwIG4gCjAwMDAwMDM2MDggMDAwMDAgbiAKMDAwMDAwMzcwNSAwMDAwMCBuIAowMDAwMDAzODEwIDAwMDAwIG4gCjAwMDAwMDM5MTcgMDAwMDAgbiAKdHJhaWxlcgo8PAovU2l6ZSAxMAovUm9vdCAyIDAgUgovSW5mbyA5IDAgUgovSUQgWzxEOTlBNURERjYzOEY4NjI0OTM1RTFFMjc0MDZFMjZBQz48RDk5QTVEREY2MzhGODYyNDkzNUUxRTI3NDA2RTI2QUM+XQo+PgpzdGFydHhyZWYKMzk3MgolJUVPRgo=" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
-            Download CV summary
-          </button>
+            Download CV (PDF)
+          </a>
           <a class="btn" href="mailto:atharvbabbar02@gmail.com">Email me</a>
         </div>
       </div>
@@ -526,12 +559,12 @@
         <h2>At a glance</h2>
         <dl>
           <div class="fact"><dt>Degree</dt><dd>BA (Hons) Economics<small>Ramanujan College, DU · expected Jul 2027</small></dd></div>
-          <div class="fact"><dt>CGPA</dt><dd><span data-count="8.05" data-decimals="2">8.05</span> / 10</dd></div>
+          <div class="fact"><dt>CGPA</dt><dd><span data-count="8.05" data-decimals="2">8.05</span> / 10<small>10-point scale</small></dd></div>
           <div class="fact"><dt>GRE Quant</dt><dd><span data-count="170">170</span> / 170</dd></div>
           <div class="fact"><dt>IELTS</dt><dd><span data-count="8.5" data-decimals="1">8.5</span> overall</dd></div>
-          <div class="fact"><dt>Project</dt><dd>ISDSI index<small>Eight pillars · in progress</small></dd></div>
+          <div class="fact"><dt>Project</dt><dd>ISDSI index<small>Eight pillars · in progress, rankings not yet published</small></dd></div>
           <div class="fact"><dt>Research</dt><dd>SSRN working paper<small>October 2026</small></dd></div>
-          <div class="fact"><dt>Next step</dt><dd>European MSc in Applied Economics<small>Admitted for 2027/28</small></dd></div>
+          <div class="fact"><dt>Experience</dt><dd>NITI Aayog<small>Research intern · Oct–Nov 2026</small></dd></div>
         </dl>
       </aside>
     </div>
@@ -543,7 +576,7 @@
     <div class="about-grid">
       <div>
         <p>I came to economics for the questions and stayed for the evidence. I like taking a claim everyone repeats — <strong>“this state is developing well,” “inflation expectations are anchored”</strong> — and checking whether the data backs it up.</p>
-        <p>That drives ISDSI, my development index for Indian states and UTs, and my SSRN paper on RBI inflation targeting through the 2022–24 supply shock. I’ve also interned with <strong>NITI Aayog’s Services &amp; Economics Intelligence Unit</strong>, researching China’s industrial policy and solar PV manufacturing. Next: I’m admitted to a European MSc in Applied Economics for 2027/28 — long term, I want rigorous measurement to shape real policy.</p>
+        <p>That drives ISDSI, my development index for Indian states and UTs, and my SSRN paper on RBI inflation targeting through the 2022–24 supply shock. In October–November 2026 I interned with <strong>NITI Aayog’s Services &amp; Economics Intelligence Unit</strong>, researching China’s industrial policy, solar PV manufacturing and India’s crude oil imports. Long term, I want rigorous measurement to shape real policy.</p>
       </div>
       <div class="interests">
         <h3>Research interests</h3>
@@ -560,11 +593,11 @@
 
   <!-- ISDSI -->
   <section id="isdsi" class="reveal">
-    <div class="sec-head"><span class="sec-num">02</span><h2>ISDSI</h2><p>Indian States Development &amp; Sustainability Index.</p></div>
+    <div class="sec-head"><span class="sec-num">02</span><h2>ISDSI<span class="inprogress">In progress</span></h2><p>Indian States Development &amp; Sustainability Index. Rankings not yet published.</p></div>
     <div class="isdsi-intro">
       <div>
         <p>How developed is a state, really — beyond GDP per capita? <strong>ISDSI is my independent attempt to answer that properly</strong>: a composite index comparing Indian states and union territories across eight equally weighted pillars, from employment and health to financial inclusion and governance.</p>
-        <p>The design principle is transparency. Every indicator is chosen to be publicly sourced and reproducible, so the final product — a research report, an open dataset, and a Power BI dashboard — can be checked, challenged, and rebuilt by anyone.</p>
+        <p>The design principle is transparency. Indicators are drawn from <strong>NFHS, Census and government administrative data</strong> and chosen to be publicly sourced and reproducible, so the final product — a research report, an open dataset, and a Power BI dashboard — can be checked, challenged, and rebuilt by anyone. Until the analysis is finished, no rankings are published: what exists today is the framework, the methodology note and the pillar-level data below.</p>
       </div>
       <div class="status-card">
         <h3>Project status</h3>
@@ -577,16 +610,28 @@
       </div>
     </div>
     <div class="pillars" aria-label="The eight ISDSI pillars">
-      <div class="pillar"><span class="n">P1</span><h4>Economy</h4><span class="w">12.5% weight</span></div>
-      <div class="pillar"><span class="n">P2</span><h4>Employment</h4><span class="w">12.5% weight</span></div>
-      <div class="pillar"><span class="n">P3</span><h4>Education</h4><span class="w">12.5% weight</span></div>
-      <div class="pillar"><span class="n">P4</span><h4>Health</h4><span class="w">12.5% weight</span></div>
-      <div class="pillar"><span class="n">P5</span><h4>Infrastructure</h4><span class="w">12.5% weight</span></div>
-      <div class="pillar"><span class="n">P6</span><h4>Environment &amp; Sustainability</h4><span class="w">12.5% weight</span></div>
-      <div class="pillar"><span class="n">P7</span><h4>Financial Inclusion</h4><span class="w">12.5% weight</span></div>
-      <div class="pillar"><span class="n">P8</span><h4>Governance &amp; Safety</h4><span class="w">12.5% weight</span></div>
+      <button type="button" class="pillar" data-pillar="P1" data-name="Economy" data-source="Government administrative data" aria-pressed="false"><span class="n">P1</span><h4>Economy</h4><span class="w">12.5% weight</span></button>
+      <button type="button" class="pillar" data-pillar="P2" data-name="Employment" data-source="Government administrative data" aria-pressed="false"><span class="n">P2</span><h4>Employment</h4><span class="w">12.5% weight</span></button>
+      <button type="button" class="pillar" data-pillar="P3" data-name="Education" data-source="Census and government administrative data" aria-pressed="false"><span class="n">P3</span><h4>Education</h4><span class="w">12.5% weight</span></button>
+      <button type="button" class="pillar" data-pillar="P4" data-name="Health" data-source="NFHS and government administrative data" aria-pressed="false"><span class="n">P4</span><h4>Health</h4><span class="w">12.5% weight</span></button>
+      <button type="button" class="pillar" data-pillar="P5" data-name="Infrastructure" data-source="Census and government administrative data" aria-pressed="false"><span class="n">P5</span><h4>Infrastructure</h4><span class="w">12.5% weight</span></button>
+      <button type="button" class="pillar" data-pillar="P6" data-name="Environment &amp; Sustainability" data-source="Government administrative data" aria-pressed="false"><span class="n">P6</span><h4>Environment &amp; Sustainability</h4><span class="w">12.5% weight</span></button>
+      <button type="button" class="pillar" data-pillar="P7" data-name="Financial Inclusion" data-source="Government administrative data" aria-pressed="false"><span class="n">P7</span><h4>Financial Inclusion</h4><span class="w">12.5% weight</span></button>
+      <button type="button" class="pillar" data-pillar="P8" data-name="Governance &amp; Safety" data-source="Government administrative data" aria-pressed="false"><span class="n">P8</span><h4>Governance &amp; Safety</h4><span class="w">12.5% weight</span></button>
     </div>
-    <p class="isdsi-note">Rankings and results will be published with the report and open dataset once the analysis is complete.</p>
+    <div class="weight-chart" id="weightChart">
+      <h3>How the index is weighted</h3>
+      <p>Eight pillars, 12.5% each. Select a pillar or a segment to see its data sources and status.</p>
+      <div class="segments" role="group" aria-label="ISDSI pillar weights">
+        <button type="button" class="segment" data-pillar="P1" aria-pressed="false" aria-label="Economy, 12.5 percent">P1</button><button type="button" class="segment" data-pillar="P2" aria-pressed="false" aria-label="Employment, 12.5 percent">P2</button><button type="button" class="segment" data-pillar="P3" aria-pressed="false" aria-label="Education, 12.5 percent">P3</button><button type="button" class="segment" data-pillar="P4" aria-pressed="false" aria-label="Health, 12.5 percent">P4</button><button type="button" class="segment" data-pillar="P5" aria-pressed="false" aria-label="Infrastructure, 12.5 percent">P5</button><button type="button" class="segment" data-pillar="P6" aria-pressed="false" aria-label="Environment &amp; Sustainability, 12.5 percent">P6</button><button type="button" class="segment" data-pillar="P7" aria-pressed="false" aria-label="Financial Inclusion, 12.5 percent">P7</button><button type="button" class="segment" data-pillar="P8" aria-pressed="false" aria-label="Governance &amp; Safety, 12.5 percent">P8</button>
+      </div>
+      <p class="pillar-detail" id="pillarDetail" aria-live="polite"><strong>All eight pillars carry equal weight (12.5%).</strong> Indicator selection and data collection are complete; analysis is in progress, so no pillar scores or rankings exist yet.</p>
+    </div>
+    <div class="dl-row">
+      <a class="btn" href="data:application/octet-stream;base64,JVBERi0xLjMKJenr8b8KMSAwIG9iago8PAovQ291bnQgMQovS2lkcyBbMyAwIFJdCi9NZWRpYUJveCBbMCAwIDU5NS4yOCA4NDEuODldCi9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMiAwIG9iago8PAovT3BlbkFjdGlvbiBbMyAwIFIgL0ZpdEggbnVsbF0KL1BhZ2VMYXlvdXQgL09uZUNvbHVtbgovUGFnZXMgMSAwIFIKL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0NvbnRlbnRzIDQgMCBSCi9QYXJlbnQgMSAwIFIKL1Jlc291cmNlcyA3IDAgUgovVHlwZSAvUGFnZQo+PgplbmRvYmoKNCAwIG9iago8PAovRmlsdGVyIC9GbGF0ZURlY29kZQovTGVuZ3RoIDIyNjQKPj4Kc3RyZWFtCnicrVnLcttIErz7K+qyO3YEhcGTIOTLyhZta1eWNSI1ExvhCwg0ybZBNAcP0YzYj9+sbj4gCYDpCF1EAUQXKqursrKaLv37lW0FIW1evZvS7x8cckLLtmk6p/H01d+Em75rBS6FkW9FI5qmZFuOjf9sy7VD/vB8x6ViQa+vJpeTq3P6LKqlSlWmFlu6UZV4Q9NvMEZ/mDe45NjtbwiHVuCZN3iBG/FH5Lr48EN7yG/AmyOXphu8Kk9lnNOkiitR0qV4EJlar0ReUZynNKnLKpZ5PJOZrLaEh8UPov8RXVTLuHigd/FsFhf6zp+iKKXK2TSdwVAiVjNRkGu7Q/39baG+iaQimR9hNH0euvC1z+fX60ItClGW51TE+XeZL0rKVUVbUdG6nmWyXIr0aLs1uHcfXzkc/M0rL7KGEYV+ZIVDWlEQBFZwuM5octhE7GlbiF3PGga9m+hYdHt/d/tlMm46NbQ9xuZ6js9L/cj45LtHnxz44DZ8MtcHn1zCY20u2a7l+sYlO/IdNu95Hr/MbHnk2GbLObsoUat1jHBS2tjztSjmqljFeSIoTgpVlrRLkNIkCCdFnfM+V6IoZKUKibszsVX44uPlLVugJF7LKrboCrvNS1o3fBjBzaDH3SAMtLsSSbcW+JNXAyoEsiCtEznLhIagSlkJ4md+nBOQFFtayyyLiwFthFwsTR6ncRVTqeoCuOBSqpKa8YoUNwmpXOGPgPGyzqoS/ne4HIbWaNjp8usZXFqK5LtIB/gnzjKRL/AKdqAQs1pmFc22uESwhPWkmDszbRi4Vhj1Zppr0Ye7i8/jv77c/eecxlcfP01p/Mf9xfX1f+kvfTm+pNur6+uLu8nxtSbbhv7IGgXHbNtdNyqgPduGHnJ5F4vnOc1e3TrP+OqpKeYp/5GptrCOE5Wr1fbplkQBHnu0uIM3HDj8j102PIt6BzpnaPlRLzr3VHQNU63oVutMbTkbOwA21r8gQJCF5/YC9E4F2DDVChDlGlegjA58jeUvhy8YjYCkF59/Ir6mqTZ8n0ScVct2cM21Lwgu9Kwo7AUXnAquYaoN3FU+L+KyKuqkqgvRAbJh4wVBBpE1sntBDk8F2TDVmqH5gyxUrjvgP59ong7IDYsvCNkPrGF/UYanQm6YaoP8AQDzRMYZ+nuS1WVneTYNvSBSD5In6EU6OhVpw1Qb0o8KoiDXigZ7G89F5542DP0S0iYup5cLWaB5WtSM/64Re2MJSlbrJCixTEIzQ2hRBYlbsj7Lky20hJKJOIfa3WkbfnxdyAeZCRYYLCqorGesr+WDoG91uhBGw89UXdEGAqfdXZv969FgXmQkY1Mj/laA8LLtb7QS8HGg5Q00DSROnGrxl+Pfs534Yll1EOd778tEsfCsIL1EWdFSbagUOYQcO6+F2E7ftzrtj0Ir6uFjBE2bZlVnIney1vIxhIzCXq3lWXR5Mb2gyZf7u/fjZ3LKD0ZW5B3l1O76kXhvG9l8fNg9GujsSSgCj5Uor3J72Pvmw6cJfX19o9sv8u1DvJLZlkzHAtEVD2L79Q1B8tNS3xtQXleQ9SzweV+Xqi7FUmXpWcYZwDpbopmrorTa9wY11NcrO2BgldcD/j2Soy5Jzc0wov1NxQrTYLxeyuSJpzGylIfVn/rqMun8sq9Y5fdOWaGpcMM7pgrTlcwlumisM1wPI4xBGGE7IHHQgAO43ey4+O7YnAY0P9C23NO2Rr84kFy703Z0OBBog9oaqt5h04vCvpZqY2J1DucL2jRKPGN+gsfz+AGjWIk7enrUlcpVq4kiQYLGD7HMYox4A+wzMIM6EKoSIUQU+HszmpqZ9Pf76Y6F6jVCi2c5KK1b7o3QzJwer50w1F5/z9UGMy+mubTOhEXTpTjm064WeBtLgU3ZSBTTbrg0s95cMHEL2gqwnd5pPZgavLwgyzAz48FMwAToM1NgO5k+E1jGa+grv6eXM2POZQEm3fPmW5J69ObjkSP78kHJTCQxCgV+xtkWAeWnyor9kTntD1hO5ksPw6LXfwriWzSZXkzvJ3Rxc0l34+vxxWRMt9cXN0+p0/N9C+AO1Lm7/il1em7IOuAX65hXhT2y4RIz+jmhFFdio4rvemPl81x+a6o5Udk+uR/lpl6G/GxnIA+jXZ9I6/Acq0Y9eK+OG3ne2Oec7rQ3t9tqyX7LvILUMILhVm3Qud9dAUy5nKm4SDsctgMr7K6fLoexKuqGidRyDFdMFVfFMWF1YZmDmbUqqnMTVNT7IdEHe0nxaHt2BWpkxkBbmNdZo3vtaxe98f3kz69vDH3guVb/XehDuwc1k3IGNXQ8rN2fLyEvUPis73I+VQMs3YnxugX2Z7G7WMmyxDNnOpMqyKjqcP66l0Xcz/TR0skE7Y48yx31ErSRdvc5yt9w8I6POGKGPMQ+LkC0yTMVp0zK+5gfi2MXRk3i/HQiK/1gKsqkkGtdF+jeWgyaY2CLblRrirmhA387/XaQ+s7uWBD5K1fHs+BDB+HcGbAoxuvlIj8n6OiKe+b+fG+j6ozT5YGPDgF5UYsz4zBrWG2MXa3zObftpT7CM2XU7jJrvJ7xEop4f05d1mvO5JMJ1vWQgV4vwQYWXV99vgLHXn25eaZHXReDanQk1d31T0nVdTzL/mVq4lU9kooxmKS7eKyIdkIglXN0TqaqJy2Us5AHJi6DR/z61hT3swLUHdawhqnBeGFy+QFpg//bvf/JQdaxkR+IpJ0mnQgquOfIrz14vMrvTiPMB87z2dGk/XFaRIfHwMfplgsoeS0USSCsSfX2EZscGoMmWWh/1o96M/aGdQzjRP9OgPGuix2dkd17vrmvz45QDaNe6d8RKqwKusnN4SIxefb0NwJU4GoVF7IURiSlShiZJH6ss1jmFt22NJT9xPqIYkBlIoEh6NFSEURVoX85oEyp7+1egyf6zrlrOFjkoH/T9DCRpRm0r2a457Q/elK3TjSyHG7Rltt/MPX8p7tY35npG7b7r8UK6ttC4Mzvdlw6jaP8/wOVusB6CmVuZHN0cmVhbQplbmRvYmoKNSAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCi9TdWJ0eXBlIC9UeXBlMQovVHlwZSAvRm9udAo+PgplbmRvYmoKNiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYQovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwovU3VidHlwZSAvVHlwZTEKL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0ZvbnQgPDwvRjEgNSAwIFIKL0YyIDYgMCBSPj4KL1Byb2NTZXQgWy9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUldCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9DcmVhdGlvbkRhdGUgKEQ6MjAyNjEyMjYwNzE2MTVaKQo+PgplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwNSAwMDAwMCBuIAowMDAwMDAwMjg1IDAwMDAwIG4gCjAwMDAwMDI2MjIgMDAwMDAgbiAKMDAwMDAwMjcyNCAwMDAwMCBuIAowMDAwMDAyODIxIDAwMDAwIG4gCjAwMDAwMDI5MTggMDAwMDAgbiAKdHJhaWxlcgo8PAovU2l6ZSA5Ci9Sb290IDIgMCBSCi9JbmZvIDggMCBSCi9JRCBbPDQ1OTdGQTY3MEM5RUUzNTIzQkU1NDk1QTc1RDA4NDA4Pjw0NTk3RkE2NzBDOUVFMzUyM0JFNTQ5NUE3NUQwODQwOD5dCj4+CnN0YXJ0eHJlZgoyOTczCiUlRU9GCg==" download>Download methodology note (PDF)</a>
+      <a class="btn" href="data:application/octet-stream;base64,cGlsbGFyX2NvZGUscGlsbGFyLHdlaWdodF9wZXJjZW50LHN0YXR1cyxzb3VyY2VfZmFtaWxpZXMsbm90ZXMNClAxLEVjb25vbXksMTIuNSxJbmRpY2F0b3Igc2VsZWN0aW9uIGFuZCBkYXRhIGNvbGxlY3Rpb24gY29tcGxldGU7IGFuYWx5c2lzIGluIHByb2dyZXNzLEdvdmVybm1lbnQgYWRtaW5pc3RyYXRpdmUgZGF0YSxJbmRpY2F0b3ItbGV2ZWwgZGF0YXNldCB0byBiZSByZWxlYXNlZCB3aXRoIGZpcnN0IHJhbmtpbmdzDQpQMixFbXBsb3ltZW50LDEyLjUsSW5kaWNhdG9yIHNlbGVjdGlvbiBhbmQgZGF0YSBjb2xsZWN0aW9uIGNvbXBsZXRlOyBhbmFseXNpcyBpbiBwcm9ncmVzcyxHb3Zlcm5tZW50IGFkbWluaXN0cmF0aXZlIGRhdGEsSW5kaWNhdG9yLWxldmVsIGRhdGFzZXQgdG8gYmUgcmVsZWFzZWQgd2l0aCBmaXJzdCByYW5raW5ncw0KUDMsRWR1Y2F0aW9uLDEyLjUsSW5kaWNhdG9yIHNlbGVjdGlvbiBhbmQgZGF0YSBjb2xsZWN0aW9uIGNvbXBsZXRlOyBhbmFseXNpcyBpbiBwcm9ncmVzcyxDZW5zdXM7IGdvdmVybm1lbnQgYWRtaW5pc3RyYXRpdmUgZGF0YSxJbmRpY2F0b3ItbGV2ZWwgZGF0YXNldCB0byBiZSByZWxlYXNlZCB3aXRoIGZpcnN0IHJhbmtpbmdzDQpQNCxIZWFsdGgsMTIuNSxJbmRpY2F0b3Igc2VsZWN0aW9uIGFuZCBkYXRhIGNvbGxlY3Rpb24gY29tcGxldGU7IGFuYWx5c2lzIGluIHByb2dyZXNzLE5GSFM7IGdvdmVybm1lbnQgYWRtaW5pc3RyYXRpdmUgZGF0YSxJbmRpY2F0b3ItbGV2ZWwgZGF0YXNldCB0byBiZSByZWxlYXNlZCB3aXRoIGZpcnN0IHJhbmtpbmdzDQpQNSxJbmZyYXN0cnVjdHVyZSwxMi41LEluZGljYXRvciBzZWxlY3Rpb24gYW5kIGRhdGEgY29sbGVjdGlvbiBjb21wbGV0ZTsgYW5hbHlzaXMgaW4gcHJvZ3Jlc3MsQ2Vuc3VzOyBnb3Zlcm5tZW50IGFkbWluaXN0cmF0aXZlIGRhdGEsSW5kaWNhdG9yLWxldmVsIGRhdGFzZXQgdG8gYmUgcmVsZWFzZWQgd2l0aCBmaXJzdCByYW5raW5ncw0KUDYsRW52aXJvbm1lbnQgJiBTdXN0YWluYWJpbGl0eSwxMi41LEluZGljYXRvciBzZWxlY3Rpb24gYW5kIGRhdGEgY29sbGVjdGlvbiBjb21wbGV0ZTsgYW5hbHlzaXMgaW4gcHJvZ3Jlc3MsR292ZXJubWVudCBhZG1pbmlzdHJhdGl2ZSBkYXRhLEluZGljYXRvci1sZXZlbCBkYXRhc2V0IHRvIGJlIHJlbGVhc2VkIHdpdGggZmlyc3QgcmFua2luZ3MNClA3LEZpbmFuY2lhbCBJbmNsdXNpb24sMTIuNSxJbmRpY2F0b3Igc2VsZWN0aW9uIGFuZCBkYXRhIGNvbGxlY3Rpb24gY29tcGxldGU7IGFuYWx5c2lzIGluIHByb2dyZXNzLEdvdmVybm1lbnQgYWRtaW5pc3RyYXRpdmUgZGF0YSxJbmRpY2F0b3ItbGV2ZWwgZGF0YXNldCB0byBiZSByZWxlYXNlZCB3aXRoIGZpcnN0IHJhbmtpbmdzDQpQOCxHb3Zlcm5hbmNlICYgU2FmZXR5LDEyLjUsSW5kaWNhdG9yIHNlbGVjdGlvbiBhbmQgZGF0YSBjb2xsZWN0aW9uIGNvbXBsZXRlOyBhbmFseXNpcyBpbiBwcm9ncmVzcyxHb3Zlcm5tZW50IGFkbWluaXN0cmF0aXZlIGRhdGEsSW5kaWNhdG9yLWxldmVsIGRhdGFzZXQgdG8gYmUgcmVsZWFzZWQgd2l0aCBmaXJzdCByYW5raW5ncw0K" download>Download pillar framework (CSV)</a>
+    </div>
+    <p class="dl-note">The CSV is the pillar-level framework — weights, status and source families. The indicator-level dataset will be released with the first rankings and the final methodology document, once the analysis is complete.</p>
   </section>
 
   <!-- RESEARCH -->
@@ -600,13 +645,25 @@
           <span class="tag plain">Monetary Economics</span>
         </div>
         <h3>FIT Under Fire: Did RBI’s Inflation Targeting Sustain Expectation Anchoring During the 2022–2024 Supply Shock?</h3>
-        <p class="question">Households expected inflation near 9–10% while the RBI targeted 4%. Was the framework still anchoring expectations — or had credibility quietly slipped?</p>
+        <p class="question">Households expected inflation near 9–10% while the RBI targeted 4% (<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">Babbar, SSRN, October 2026</a>). Was the framework still anchoring expectations — or had credibility quietly slipped?</p>
         <p class="body">Using the RBI’s household inflation expectations survey, this paper tests how sensitive household expectations were to actual CPI inflation across three regimes — pre-shock, the 2022–23 supply shock, and the post-shock period — to see whether the anchoring relationship survived the shock or broke down under it.</p>
+      </div>
+      <details class="abstract">
+        <summary>Read the abstract</summary>
+        <p>This paper examines if RBI’s FIT framework sustained inflation expectation anchoring during and after the 2022–2024 supply shock and if the tolerance band breach triggered measurable de-anchoring in Indian household expectations. Using bimonthly data from the RBI Inflation Expectations Survey of Households spanning September 2016 to November 2025, a sensitivity regression framework is employed across three sub-periods: pre-shock (2016–2021), shock (2022–2023), and post-shock (2024–2025) to test whether household inflation expectations became more sensitive to contemporaneous CPI during and after the tolerance band breach.</p>
+        <p>Using first-differenced variables to address non-stationarity confirmed by Augmented Dickey-Fuller tests, the results reveal significant positive sensitivity of expectations to CPI changes during the pre-shock period, suggesting partial anchoring under FIT. During the 2022–2023 supply shock, CPI sensitivity becomes statistically insignificant across both horizons, indicating that changes in inflation did not drive expectation changes despite the tolerance band breach, consistent with forward-looking anchoring. The post-shock period shows near-zero insignificant sensitivity, confirming re-anchoring as inflation returned within the target band.</p>
+        <p><em>Keywords:</em> Inflation Targeting, Inflation Expectation Anchoring, Monetary Policy Credibility, Reserve Bank of India, Supply Shock. <em>JEL:</em> E31, E52, D84.</p>
+      </details>
+      <div class="gap-chart" id="gapChart">
+        <h3>The anchoring gap the paper tests</h3>
+        <p>RBI inflation target vs. household expectations reported in the paper. Source: <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">SSRN working paper, DOI 10.2139/ssrn.7603778</a>.</p>
+        <div class="gap-row"><span>RBI target</span><div class="gap-track"><div class="gap-bar" style="--w:40%"></div></div><span class="gap-val">4%</span></div>
+        <div class="gap-row"><span>Household expectations</span><div class="gap-track"><div class="gap-bar range" style="--w:100%"></div></div><span class="gap-val">9–10%</span></div>
       </div>
       <div class="method-grid">
         <div class="method">
           <h4>Data</h4>
-          <p><strong>RBI household inflation expectations survey</strong>, set against realised CPI inflation through the 2022–24 shock.</p>
+          <p><strong>RBI Inflation Expectations Survey of Households</strong>, bimonthly, September 2016 – November 2025, set against realised CPI inflation.</p>
         </div>
         <div class="method">
           <h4>Method</h4>
@@ -620,7 +677,8 @@
       <div class="paper-foot">
         <span class="doi">DOI&nbsp; 10.2139/ssrn.7603778</span>
         <span class="spacer"></span>
-        <a class="btn primary" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">Read on SSRN
+        <a class="btn" href="data:application/octet-stream;base64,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Y8F5uQGZ0jRf5DXHr0pAbgx0W0ahFMu2FrS0g/By7Uw3/3OtWD01k12F5XL7R8Aeso9LH6UZ7g/8cc0xIWmOs+lbBXuQvLmxuni3QYn6jqXnP91Yqd3J7Ybj/TxrKK/NHdG+vMeLKrhb8/8ALZGhbwplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZAovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwovU3VidHlwZSAvVHlwZTEKL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKL1N1YnR5cGUgL1R5cGUxCi9UeXBlIC9Gb250Cj4+CmVuZG9iago3IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLU9ibGlxdWUKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKL1N1YnR5cGUgL1R5cGUxCi9UeXBlIC9Gb250Cj4+CmVuZG9iago4IDAgb2JqCjw8Ci9Gb250IDw8L0YxIDUgMCBSCi9GMiA2IDAgUgovRjMgNyAwIFI+PgovUHJvY1NldCBbL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSV0KPj4KZW5kb2JqCjkgMCBvYmoKPDwKL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIyNjA3MTYxNVopCj4+CmVuZG9iagp4cmVmCjAgMTAKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwNSAwMDAwMCBuIAowMDAwMDAwMjg1IDAwMDAwIG4gCjAwMDAwMDE5MzAgMDAwMDAgbiAKMDAwMDAwMjAzMiAwMDAwMCBuIAowMDAwMDAyMTI5IDAwMDAwIG4gCjAwMDAwMDIyMzQgMDAwMDAgbiAKMDAwMDAwMjM0MSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9TaXplIDEwCi9Sb290IDIgMCBSCi9JbmZvIDkgMCBSCi9JRCBbPEU2RDMzQkIyNDk3RDg4NUJERTU4M0IyQUI3OUQ0NEIyPjxFNkQzM0JCMjQ5N0Q4ODVCREU1ODNCMkFCNzlENDRCMj5dCj4+CnN0YXJ0eHJlZgoyMzk2CiUlRU9GCg==" download>Download abstract (PDF)</a>
+        <a class="btn primary" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">Download working paper on SSRN (21 pp.)
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
         </a>
       </div>
@@ -636,12 +694,11 @@
         <div>
           <h3>Research Intern</h3>
           <p class="org">NITI Aayog — Services &amp; Economics Intelligence Unit (EIU)</p>
-          <p>Researched how China built its manufacturing edge, and what that means for India’s own industrial strategy.</p>
+          <p>Six-week research internship at India’s apex policy think tank. Three workstreams:</p>
           <ul>
-            <li>China’s economic development strategy and industrial policy</li>
-            <li>Manufacturing competitiveness and technological advancement</li>
-            <li>Solar photovoltaic (PV) manufacturing value chains</li>
-            <li>India’s crude oil import patterns</li>
+            <li><strong>China industrial policy</strong> — manufacturing strategy across government subsidies, R&amp;D expenditure and industrial capacity, including solar PV manufacturing, to draw lessons for India’s long-term objectives (Viksit Bharat @2047)</li>
+            <li><strong>Crude oil</strong> — analysed India’s import patterns and international price dynamics: sourcing composition, import expenditure and geopolitical supply factors, using government datasets and official statistical sources</li>
+            <li><strong>Policy tracking</strong> — compiled domestic and international developments across five areas (growth, inflation, industrial production, trade, employment) for internal policy briefs</li>
           </ul>
         </div>
       </div>
@@ -658,24 +715,23 @@
 
   <!-- EDUCATION -->
   <section id="education" class="reveal">
-    <div class="sec-head"><span class="sec-num">05</span><h2>Education</h2><p>Delhi now, Europe next.</p></div>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Education</h2><p>Ramanujan College, University of Delhi. All grades on a 10-point scale.</p></div>
     <div class="edu-grid">
       <div class="card">
         <h3>BA (Hons) Economics</h3>
         <p class="sub"><strong>Ramanujan College, University of Delhi</strong> · Final year, expected July 2027 · CGPA <strong>8.05/10</strong></p>
         <table class="grades">
-          <caption>Semester 4 · SGPA 8.1</caption>
-          <tr><td>Econometrics</td><td>9</td></tr>
-          <tr><td>Macroeconomics</td><td>9</td></tr>
-          <tr><td>Microeconomics</td><td>8</td></tr>
-          <tr><td>Statistics (GE)</td><td>8</td></tr>
+          <caption>Semester 4 · SGPA 8.1/10 · grades out of 10</caption>
+          <tr><td>Econometrics<span class="grade-bar" aria-hidden="true"><i style="--w:90%"></i></span></td><td>9/10</td></tr>
+          <tr><td>Macroeconomics<span class="grade-bar" aria-hidden="true"><i style="--w:90%"></i></span></td><td>9/10</td></tr>
+          <tr><td>Microeconomics<span class="grade-bar" aria-hidden="true"><i style="--w:80%"></i></span></td><td>8/10</td></tr>
+          <tr><td>Statistics (GE)<span class="grade-bar" aria-hidden="true"><i style="--w:80%"></i></span></td><td>8/10</td></tr>
         </table>
       </div>
       <div>
-        <div class="card admit">
-          <div class="paper-meta" style="margin-bottom:12px"><span class="tag">Next · 2027/28</span></div>
-          <h3>European MSc in Applied Economics</h3>
-          <p class="sub" style="margin-bottom:0"><strong>Admitted for the 2027/28 intake</strong> — a European MSc in Applied Economics.</p>
+        <div class="card">
+          <h3>Coursework</h3>
+          <p class="sub" style="margin-bottom:0">Mathematical Methods, Econometrics, Macroeconomics, Microeconomics, Statistics, Game Theory, Economic Growth &amp; Business Cycles, Development Economics, Public Economics. Semester 6: International Trade, Development Theory, Indian Growth &amp; Development.</p>
         </div>
         <div class="score-row">
           <div class="score">
@@ -715,9 +771,6 @@
           <span class="chip">R</span>
           <span class="chip">Python</span>
           <span class="chip">Power BI</span>
-          <span class="chip">PowerPoint</span>
-          <span class="chip">Canva</span>
-          <span class="chip">Word</span>
         </div>
       </div>
       <div class="skill-group">
@@ -737,12 +790,13 @@
     <div class="contact-card">
       <div>
         <h2>Let’s talk research, policy, or what comes next.</h2>
-        <p>Open to conversations about MSc programmes, research collaborations, internships, and anything involving Indian states, inflation, or industrial policy. Email is the fastest way to reach me.</p>
+        <p>Open to conversations about research collaborations, internships, and anything involving Indian states, inflation, or industrial policy. Email is the fastest way to reach me; my working paper is on SSRN.</p>
       </div>
       <div class="contact-actions">
         <a class="btn light" href="mailto:atharvbabbar02@gmail.com">Send an email</a>
         <button class="btn ghost" id="copyEmail" type="button">Copy email address</button>
-        <button class="btn ghost" id="downloadCv2" type="button">Download CV summary</button>
+        <a class="btn ghost" href="data:application/octet-stream;base64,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CmVuZG9iago2IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCi9TdWJ0eXBlIC9UeXBlMQovVHlwZSAvRm9udAo+PgplbmRvYmoKNyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1PYmxpcXVlCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCi9TdWJ0eXBlIC9UeXBlMQovVHlwZSAvRm9udAo+PgplbmRvYmoKOCAwIG9iago8PAovRm9udCA8PC9GMSA1IDAgUgovRjIgNiAwIFIKL0YzIDcgMCBSPj4KL1Byb2NTZXQgWy9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUldCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9DcmVhdGlvbkRhdGUgKEQ6MjAyNjEyMjYwNzE2MTVaKQo+PgplbmRvYmoKeHJlZgowIDEwCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDUgMDAwMDAgbiAKMDAwMDAwMDI4NSAwMDAwMCBuIAowMDAwMDAzNTA2IDAwMDAwIG4gCjAwMDAwMDM2MDggMDAwMDAgbiAKMDAwMDAwMzcwNSAwMDAwMCBuIAowMDAwMDAzODEwIDAwMDAwIG4gCjAwMDAwMDM5MTcgMDAwMDAgbiAKdHJhaWxlcgo8PAovU2l6ZSAxMAovUm9vdCAyIDAgUgovSW5mbyA5IDAgUgovSUQgWzxEOTlBNURERjYzOEY4NjI0OTM1RTFFMjc0MDZFMjZBQz48RDk5QTVEREY2MzhGODYyNDkzNUUxRTI3NDA2RTI2QUM+XQo+PgpzdGFydHhyZWYKMzk3MgolJUVPRgo=" download>Download CV (PDF)</a>
+        <a class="btn ghost" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">SSRN — working paper</a>
         <div class="email-line" id="emailLine">atharvbabbar02@gmail.com</div>
       </div>
     </div>
@@ -754,7 +808,9 @@
   <div class="wrap foot-inner">
     <span>© 2026 Atharv Babbar · Delhi, India</span>
     <span class="foot-links">
-      <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">SSRN paper</a>
+      <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">SSRN working paper</a>
+      &nbsp;·&nbsp;
+      <a href="data:application/octet-stream;base64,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CmVuZG9iago2IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCi9TdWJ0eXBlIC9UeXBlMQovVHlwZSAvRm9udAo+PgplbmRvYmoKNyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1PYmxpcXVlCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCi9TdWJ0eXBlIC9UeXBlMQovVHlwZSAvRm9udAo+PgplbmRvYmoKOCAwIG9iago8PAovRm9udCA8PC9GMSA1IDAgUgovRjIgNiAwIFIKL0YzIDcgMCBSPj4KL1Byb2NTZXQgWy9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUldCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9DcmVhdGlvbkRhdGUgKEQ6MjAyNjEyMjYwNzE2MTVaKQo+PgplbmRvYmoKeHJlZgowIDEwCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDUgMDAwMDAgbiAKMDAwMDAwMDI4NSAwMDAwMCBuIAowMDAwMDAzNTA2IDAwMDAwIG4gCjAwMDAwMDM2MDggMDAwMDAgbiAKMDAwMDAwMzcwNSAwMDAwMCBuIAowMDAwMDAzODEwIDAwMDAwIG4gCjAwMDAwMDM5MTcgMDAwMDAgbiAKdHJhaWxlcgo8PAovU2l6ZSAxMAovUm9vdCAyIDAgUgovSW5mbyA5IDAgUgovSUQgWzxEOTlBNURERjYzOEY4NjI0OTM1RTFFMjc0MDZFMjZBQz48RDk5QTVEREY2MzhGODYyNDkzNUUxRTI3NDA2RTI2QUM+XQo+PgpzdGFydHhyZWYKMzk3MgolJUVPRgo=" download>CV (PDF)</a>
       &nbsp;·&nbsp;
       <a href="mailto:atharvbabbar02@gmail.com">atharvbabbar02@gmail.com</a>
       &nbsp;·&nbsp;
@@ -823,85 +879,31 @@
     }
   });
 
-  // Downloadable CV summary (generated in-browser, nothing stored)
-  var cvText = [
-    'ATHARV BABBAR',
-    'Final-year BA (Hons) Economics, Ramanujan College, University of Delhi',
-    'Email: atharvbabbar02@gmail.com  |  Delhi, India',
-    '',
-    '------------------------------------------------------------',
-    'EDUCATION',
-    '------------------------------------------------------------',
-    'BA (Hons) Economics — Ramanujan College, University of Delhi',
-    'Final year, expected July 2027. CGPA 8.05/10.',
-    'Semester 4 SGPA 8.1 (Econometrics 9, Macroeconomics 9,',
-    'Microeconomics 8, Statistics GE 8).',
-    '',
-    'Next: Admitted to a European MSc in Applied Economics',
-    'for the 2027/28 intake.',
-    '',
-    'GRE: Quantitative 170, Verbal 149 (Total 319/340)',
-    'IELTS Academic: 8.5 overall (L 9.0, R 9.0, W 7.5, S 7.5), Nov 2026',
-    '',
-    '------------------------------------------------------------',
-    'RESEARCH',
-    '------------------------------------------------------------',
-    'ISDSI — Indian States Development and Sustainability Index',
-    '(independent project, in progress). Composite index of Indian',
-    'states/UTs across eight equally weighted pillars: Economy,',
-    'Employment, Education, Health, Infrastructure, Environment &',
-    'Sustainability, Financial Inclusion, Governance & Safety.',
-    'Indicator selection and data collection complete; analysis in',
-    'R/Python and Power BI dashboard in progress.',
-    '',
-    '"FIT Under Fire: Did RBI\'s Inflation Targeting Sustain',
-    'Expectation Anchoring During the 2022-2024 Supply Shock?"',
-    'SSRN Working Paper, October 2026. DOI: 10.2139/ssrn.7603778',
-    'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778',
-    '',
-    'Uses RBI household inflation expectations survey data; ADF tests',
-    'and first-differenced OLS across pre-shock, shock, and post-shock',
-    'periods, controlling for Brent crude and an HP-filtered IIP',
-    'output gap.',
-    '',
-    '------------------------------------------------------------',
-    'EXPERIENCE',
-    '------------------------------------------------------------',
-    'Research Intern — NITI Aayog, Services & Economics Intelligence',
-    'Unit (EIU), Oct-Nov 2026 (six weeks).',
-    'Researched China\'s economic development strategy, industrial',
-    'policy, manufacturing competitiveness and solar PV',
-    'manufacturing, plus India\'s crude oil import patterns.',
-    '',
-    'Administration Head — Essenzia, The Economics Society,',
-    'Ramanujan College, Jun 2025-Jun 2026. Led a team of 5-6.',
-    '',
-    '------------------------------------------------------------',
-    'SKILLS',
-    '------------------------------------------------------------',
-    'Tools: Stata, Excel, R, Python, Power BI, PowerPoint, Canva, Word',
-    'Methods: OLS regression, time-series analysis, stationarity',
-    'testing, index construction, data cleaning',
-    'Writing: policy briefs, research writing, data visualisation',
-    '',
-    'Research interests: monetary policy and inflation expectations,',
-    'development economics and measurement, industrial policy,',
-    'applied econometrics, public policy design.'
-  ].join('\n');
 
-  function downloadCv(){
-    var blob = new Blob([cvText], { type: 'text/plain;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'Atharv-Babbar-CV-Summary.txt';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  // ISDSI pillar explorer (cards + weight segments stay in sync)
+  var pillarDetail = document.getElementById('pillarDetail');
+  function selectPillar(code){
+    var card = document.querySelector('.pillar[data-pillar="' + code + '"]');
+    document.querySelectorAll('.pillar,.segment').forEach(function(el){
+      el.setAttribute('aria-pressed', el.getAttribute('data-pillar') === code ? 'true' : 'false');
+    });
+    if (card && pillarDetail) {
+      pillarDetail.innerHTML = '<strong>' + code + ' · ' + card.getAttribute('data-name') + ' — 12.5% of ISDSI.</strong> Sources: ' +
+        card.getAttribute('data-source') + '. Indicator selection and data collection complete; analysis in progress, no score published yet.';
+    }
   }
-  document.getElementById('downloadCv').addEventListener('click', downloadCv);
-  document.getElementById('downloadCv2').addEventListener('click', downloadCv);
+  document.querySelectorAll('.pillar,.segment').forEach(function(el){
+    el.addEventListener('click', function(){ selectPillar(el.getAttribute('data-pillar')); });
+  });
+
+  // Animate the anchoring-gap chart when it scrolls into view
+  var gapChart = document.getElementById('gapChart');
+  if (gapChart && 'IntersectionObserver' in window) {
+    var gapObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { gapChart.classList.add('in'); gapObserver.disconnect(); } });
+    }, { threshold: 0.35 });
+    gapObserver.observe(gapChart);
+  } else if (gapChart) { gapChart.classList.add('in'); }
 
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
