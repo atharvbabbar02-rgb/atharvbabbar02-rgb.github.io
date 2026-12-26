@@ -14,7 +14,7 @@
 <style>
   :root{
     --bg:#fcfcfa; --surface:#ffffff; --surface2:#f2f3f0;
-    --ink:#182233; --ink2:#43506a; --muted:#6b768c;
+    --ink:#182233; --ink2:#43506a; --muted:#5a6478;
     --line:#e2e4e0; --line2:#d3d7d2;
     --navy:#1c3557; --navy-soft:#e8edf4;
     --accent:#9a3b26; --accent-soft:#f7ebe7;
@@ -79,9 +79,8 @@
   .hero{padding:64px 0 30px}
   .hero-grid{display:grid;grid-template-columns:1.55fr .95fr;gap:44px;align-items:start}
   @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;gap:30px} .hero{padding-top:42px} }
-  .kicker{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
   h1{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(44px,7vw,68px);line-height:1.04;letter-spacing:-.015em;margin:0 0 18px}
-  h1 em{font-style:italic;color:var(--navy)}
+  h1 em{font-style:normal;color:var(--navy)}
   .lede{font-size:19px;line-height:1.6;color:var(--ink2);margin:0 0 14px;max-width:36em}
   .lede strong{color:var(--ink);font-weight:600}
   .hero-note{color:var(--muted);font-size:15.5px;margin:0 0 28px;max-width:36em}
@@ -323,15 +322,6 @@
   }
   .profile-links a:hover{color:var(--navy);border-color:var(--navy)}
   .profile-links .mono{font-size:13px}
-  .kicker{display:flex;align-items:center;gap:14px}
-  .kicker::after{
-    content:"";height:1px;width:72px;flex:none;background:var(--accent);opacity:.65;
-    transform-origin:left;animation:ruleDraw .9s var(--ease) .45s backwards;
-  }
-  @media (max-width:640px){
-    .kicker{font-size:11px;letter-spacing:.1em;gap:10px;white-space:nowrap}
-    .kicker::after{width:32px}
-  }
   h1 em{position:relative;white-space:nowrap}
   h1 em::after{
     content:"";position:absolute;left:0;right:0;bottom:.06em;height:.1em;border-radius:2px;
@@ -425,13 +415,6 @@
   .card:hover,.js .reveal.in .card:hover,
   .score:hover,.js .reveal.in .score:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
   .paper:hover,.js .reveal.in .paper:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
-  .pillar{position:relative;overflow:hidden}
-  .pillar::before{
-    content:"";position:absolute;top:0;left:0;height:3px;width:100%;
-    background:linear-gradient(90deg,var(--navy),var(--accent));
-    transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease) .25s;
-  }
-  .js .reveal.in .pillar::before{transform:scaleX(1)}
   .pillar:hover,.js .reveal.in .pillar:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
   .pillar h4{transition:color .25s ease}
   .pillar:hover h4{color:var(--navy)}
@@ -474,7 +457,7 @@
     .js .reveal .status-card,.js .reveal .interests,.js .reveal .contact-card>*{
       opacity:1!important;transform:none!important;
     }
-    .sec-head::after,.pillar::before{transform:scaleX(1)}
+    .sec-head::after{transform:scaleX(1)}
     #scrollProgress{display:none}
   }
   @media print{
@@ -573,6 +556,34 @@
     .contact-card p,.email-line{color:#333}
     a{color:#000;text-decoration:none}
   }
+
+  /* ---------- design-check fixes ---------- */
+  /* 1. Line length: cap prose at a 65ch measure (about 65-75 characters).
+     The named selectors override wider max-widths set earlier
+     (.paper p.body and .dl-note were 62em, .role p was 60em). */
+  p,.role li{max-width:65ch}
+  .lede,.hero-note,.paper p.body,.role p,.dl-note,.sens-sub{max-width:65ch}
+
+  /* 3. Nested cards: the paper is the one card in Research; the abstract,
+     findings, chart and method blocks inside it are plain sections
+     separated by hairlines and spacing, not cards of their own. */
+  details.abstract{border:none;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:14px 0 4px}
+  .findings-grid{background:transparent;border:none;border-radius:0;overflow:visible;gap:26px}
+  .finding{background:transparent;padding:14px 0 0;border-top:2px solid var(--line)}
+  .sens-chart{border:none;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:22px 0 4px}
+  .method-grid{background:transparent;gap:26px}
+  .method{background:transparent;padding:20px 0 24px}
+  .method:hover{background:transparent}
+  /* ISDSI weight chart: plain section; the segments are the controls. */
+  .weight-chart{background:transparent;border:none;border-radius:0;padding:0;margin-top:26px}
+  @media (max-width:760px){
+    .findings-grid{gap:20px}
+    .method-grid{gap:6px;padding-bottom:20px}
+    .method{padding:16px 0 0}
+  }
+  @media (max-width:640px){
+    .sens-chart{padding:18px 0 2px}
+  }
 </style>
 </head>
 <body>
@@ -599,7 +610,6 @@
   <div class="hero">
     <div class="hero-grid">
       <div>
-        <p class="kicker">Economics · Research · Policy</p>
         <h1>Measuring how economies <em>behave</em>.</h1>
         <p class="lede">I’m <strong>Atharv Babbar</strong>, a final-year BA (Hons) Economics student at <strong>Ramanujan College, University of Delhi</strong>. I work where data meets policy: state-level development, inflation expectations, and industrial strategy.</p>
         <p class="hero-note">Building ISDSI, an eight-pillar development index for Indian states (in progress); former research intern at NITI Aayog (interned October–November 2026); SSRN working paper on inflation expectations.</p>
