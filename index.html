@@ -551,6 +551,9 @@
   .sens-ticks span:first-child{transform:none}
   .sens-ticks span:last-child{transform:translateX(-100%)}
   .sens-chart figcaption{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:13.5px;line-height:1.6}
+  .sens-chart figcaption p{margin:0 0 8px}
+  .sens-chart figcaption p:last-child{margin-bottom:0}
+  .sens-chart figcaption strong{color:var(--ink2)}
   @media (max-width:640px){
     .sens-row,.sens-axis{grid-template-columns:70px 1fr 102px;gap:10px}
     .sens-label{font-size:13px}
@@ -711,7 +714,7 @@
         <p class="body">Using bimonthly data from the RBI Inflation Expectations Survey of Households (September 2016 to November 2025), the paper estimates how sensitive household expectations were to changes in CPI across three regimes: pre-shock (2016–2021), shock (2022–2023), and post-shock (2024–2025). Full paper: <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">SSRN working paper, October 2026</a>.</p>
       </div>
       <details class="abstract">
-        <summary>Read the abstract</summary>
+        <summary>Read the abstract (as posted on SSRN)</summary>
         <p>This paper examines if RBI’s FIT framework sustained inflation expectation anchoring during and after the 2022–2024 supply shock and if the tolerance band breach triggered measurable de-anchoring in Indian household expectations. Using bimonthly data from the RBI Inflation Expectations Survey of Households spanning September 2016 to November 2025, a sensitivity regression framework is employed across three sub-periods: pre-shock (2016–2021), shock (2022–2023), and post-shock (2024–2025) to test whether household inflation expectations became more sensitive to contemporaneous CPI during and after the tolerance band breach.</p>
         <p>Using first-differenced variables to address non-stationarity confirmed by Augmented Dickey-Fuller tests, the results reveal significant positive sensitivity of expectations to CPI changes during the pre-shock period, suggesting partial anchoring under FIT. During the 2022–2023 supply shock, CPI sensitivity becomes statistically insignificant across both horizons, indicating that changes in inflation did not drive expectation changes despite the tolerance band breach, consistent with forward-looking anchoring. The post-shock period shows near-zero insignificant sensitivity, confirming re-anchoring as inflation returned within the target band.</p>
         <p><em>Keywords:</em> Inflation Targeting, Inflation Expectation Anchoring, Monetary Policy Credibility, Reserve Bank of India, Supply Shock. <em>JEL:</em> E31, E52, D84.</p>
@@ -723,20 +726,20 @@
           <div class="finding">
             <span class="finding-when">Pre-shock · 2016–2021</span>
             <strong>Significant positive sensitivity</strong>
-            <span>Expectations moved with CPI changes, suggesting partial anchoring under flexible inflation targeting.</span>
+            <span>Expectations moved with CPI changes: not perfectly anchored, as households partially updated in response to recent inflation.</span>
           </div>
           <div class="finding">
             <span class="finding-when">Shock · 2022–2023</span>
             <strong>Statistically insignificant</strong>
-            <span>Sensitivity was insignificant across both horizons despite the tolerance band breach, consistent with forward-looking anchoring.</span>
+            <span>Sensitivity was insignificant across both horizons despite the tolerance band breach, consistent with anchoring holding. With only 12 observations, though, power to detect an effect is low.</span>
           </div>
           <div class="finding">
             <span class="finding-when">Post-shock · 2024–2025</span>
             <strong>Near-zero, insignificant</strong>
-            <span>Near-zero sensitivity confirms re-anchoring as inflation returned within the target band.</span>
+            <span>Near-zero sensitivity is consistent with re-anchoring as inflation returned within the target band. Again n = 12, so insignificance alone does not prove a zero effect.</span>
           </div>
         </div>
-        <figure class="sens-chart" aria-label="Bar chart of sensitivity coefficients by regime. Pre-shock: 1-year 0.283, p equals 0.005, significant; 3-month 0.221, p equals 0.008, significant. Shock: 1-year 0.112, p equals 0.194, not significant; 3-month 0.119, p equals 0.112, not significant. Post-shock: 1-year 0.007, p equals 0.899, not significant; 3-month 0.005, p equals 0.920, not significant.">
+        <figure class="sens-chart" aria-label="Bar chart of sensitivity coefficients by regime. Pre-shock: 1-year 0.283, p equals 0.005, significant; 3-month 0.221, p equals 0.008, significant. Shock, 12 observations: 1-year 0.112, p equals 0.194, not significant; 3-month 0.119, p equals 0.112, not significant. Post-shock, 12 observations: 1-year 0.007, p equals 0.899, not significant; 3-month 0.005, p equals 0.920, not significant. Interaction test against pre-shock: post-shock interaction minus 0.284, p equals 0.012 at 1 year and minus 0.260, p equals 0.009 at 3 months, both significant; shock interaction minus 0.176, p equals 0.110 and minus 0.129, p equals 0.180, neither significant.">
           <h4>Expectation sensitivity to CPI, by regime (β on ΔCPI)</h4>
           <p class="sens-sub">How much household inflation expectations moved when CPI changed, at 1-year and 3-month horizons. Solid bars are statistically significant; hatched bars are not.</p>
           <div class="sens-legend" aria-hidden="true">
@@ -758,7 +761,7 @@
             </div>
           </div>
           <div class="sens-group">
-            <div class="sens-regime">Shock <span>· 2022–2023</span></div>
+            <div class="sens-regime">Shock <span>· 2022–2023 · n = 12</span></div>
             <div class="sens-row">
               <span class="sens-label">1-year</span>
               <div class="sens-track" aria-hidden="true"><div class="sens-bar yr ns" style="--w:37.3%;--d:.35s"></div></div>
@@ -771,7 +774,7 @@
             </div>
           </div>
           <div class="sens-group">
-            <div class="sens-regime">Post-shock <span>· 2024–2025</span></div>
+            <div class="sens-regime">Post-shock <span>· 2024–2025 · n = 12</span></div>
             <div class="sens-row">
               <span class="sens-label">1-year</span>
               <div class="sens-track" aria-hidden="true"><div class="sens-bar yr ns" style="--w:2.2%;--d:.55s"></div></div>
@@ -788,7 +791,11 @@
             <div class="sens-ticks"><span style="left:0">0</span><span style="left:33.333%">0.10</span><span style="left:66.666%">0.20</span><span style="left:100%">0.30</span></div>
             <span></span>
           </div>
-          <figcaption>Sensitivity is significant before the shock and indistinguishable from zero during and after it, consistent with anchoring holding through the tolerance band breach. Source: Table 5 of the <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">working paper (SSRN, DOI 10.2139/ssrn.7603778)</a>; coefficients from sensitivity regressions on first-differenced variables, p-values shown beside each coefficient.</figcaption>
+          <figcaption>
+            <p>Sensitivity is significant before the shock and indistinguishable from zero during and after it. On its own that pattern is not evidence of a change, and with only 12 observations in each of the shock and post-shock regimes, insignificance may reflect low power rather than a truly zero effect.</p>
+            <p><strong>Interaction test (change in sensitivity versus pre-shock):</strong> the post-shock interaction is significant at both horizons (1-year: −0.284, p = 0.012; 3-month: −0.260, p = 0.009), so the post-shock decline in sensitivity is statistically established and is consistent with re-anchoring. The shock-period interaction is not significant (1-year: −0.176, p = 0.110; 3-month: −0.129, p = 0.180), so a decline during the shock itself is not established, only consistent with anchoring holding.</p>
+            <p>Source: Table 5 of the <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7603778" target="_blank" rel="noopener">working paper (SSRN, DOI 10.2139/ssrn.7603778)</a>; coefficients from sensitivity regressions on first-differenced variables, p-values shown beside each coefficient.</p>
+          </figcaption>
         </figure>
       </div>
       <div class="method-grid">
